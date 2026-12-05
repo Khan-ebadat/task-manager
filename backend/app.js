@@ -22,6 +22,8 @@ app.use(
       // Allow non-browser clients and same-origin requests
       if (!origin) return callback(null, true);
       if (allowedOrigins.includes(origin)) return callback(null, true);
+      // Allow Vercel preview/production deployments
+      if (/^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) return callback(null, true);
       // In production, allow configured client only; in dev be permissive
       if (process.env.NODE_ENV !== 'production') return callback(null, true);
       return callback(new Error('Not allowed by CORS'));
