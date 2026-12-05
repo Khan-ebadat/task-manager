@@ -251,12 +251,12 @@ NODE_ENV=development
 Create a `.env` file in the `frontend/` directory:
 
 ```env
-VITE_API_URL=http://localhost:5000/api
+API_URL=http://localhost:5000/api
 ```
 
 | Variable | Description | Example |
 |---|---|---|
-| `VITE_API_URL` | Base URL of the backend API | `https://your-backend.onrender.com/api` |
+| `API_URL` | Base URL of the backend API | `https://your-backend.onrender.com/api` |
 
 > **Note:** Never commit real `.env` files or secrets to version control. The `.env.example` files are provided as templates.
 
@@ -572,14 +572,14 @@ The script is **idempotent**: it reuses an existing account and skips tasks whos
    - **Build Command:** `npm run build`
    - **Output Directory:** `dist`
 3. Add environment variable:
-   - `VITE_API_URL` = `https://your-backend.onrender.com/api`
+   - `API_URL` = `https://your-backend.onrender.com/api`
 4. Deploy.
 
 A `frontend/vercel.json` is included with an SPA rewrite rule so client-side routes work on refresh.
 
 ### Post-deployment checklist
 - [ ] Set `CLIENT_URL` on Render to the actual Vercel URL (for CORS)
-- [ ] Confirm `VITE_API_URL` on Vercel points to the Render API `/api`
+- [ ] Confirm `API_URL` on Vercel points to the Render API `/api`
 - [ ] Verify creating, editing, deleting, filtering, and searching tasks in production
 - [ ] Confirm MongoDB Atlas network access allows Render connections
 
